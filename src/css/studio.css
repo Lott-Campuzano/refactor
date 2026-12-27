@@ -256,6 +256,46 @@ a {
 }
 .persona-view[hidden] { display: none; }
 
+/* ==================== STATUS BAR ==================== */
+.studio-statusbar {
+  height: 24px;
+  min-height: 24px;
+  background: var(--studio-toolbar);
+  border-top: 1px solid var(--studio-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 12px;
+  font-size: 11px;
+  color: var(--studio-text-dim);
+  user-select: none;
+  z-index: 25;
+}
+
+.statusbar-meta {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  opacity: 0.8;
+}
+
+.statusbar-signature {
+  font-size: 11px;
+  letter-spacing: 0.07em;
+  color: var(--studio-text-muted);
+  opacity: 0.8;
+}
+
+.statusbar-signature a {
+  color: inherit;
+  transition: color 0.14s ease;
+}
+
+.statusbar-signature a:hover {
+  color: var(--studio-text);
+}
+
 /* ==================== DESIGN PERSONA ==================== */
 .design-view {
   display: grid;
@@ -1567,6 +1607,27 @@ a {
   font-family: 'JetBrains Mono', monospace;
   font-size: 10px;
   color: var(--studio-text-muted);
+}
+.pk-badge {
+  display: inline-block;
+  font-style: normal;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  font-weight: 600;
+  padding: 1px 4px;
+  border-radius: 3px;
+  background: var(--studio-accent-soft);
+  color: var(--studio-accent);
+  margin-right: 3px;
+}
+
+.tool-btn:focus-visible,
+.persona-btn:focus-visible,
+.mini-btn:focus-visible,
+.rail-btn:focus-visible,
+.pill-btn:focus-visible {
+  outline: 2px solid var(--studio-accent);
+  outline-offset: 1px;
 }
 
 /* ==================== DEPLOY & CLOUD PERSONA ==================== */

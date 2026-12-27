@@ -1,7 +1,7 @@
 /**
- * Element factories & zero-slop starter templates for Refactor.
+ * Element factories and starter templates for Refactor.
  * Every node follows a uniform tree structure compatible with the Canvas renderer,
- * Figma/Affinity Inspector, Layers tree, Data Binding, and Multi-Stack Codegen.
+ * Inspector, Layers tree, Data Binding, and Multi-Stack Codegen.
  */
 
 let idCounter = 1;
@@ -62,8 +62,8 @@ export const ELEMENT_CATALOG = [
   { type: 'hero', group: 'Sections', label: 'Hero', hint: 'Headline, copy, actions & visual', icon: 'hero' },
   { type: 'features', group: 'Sections', label: 'Feature Grid', hint: '3-column structured feature list', icon: 'grid' },
   { type: 'split', group: 'Sections', label: 'Split Media', hint: 'Two-column text & photography', icon: 'split' },
-  { type: 'pricing', group: 'Sections', label: 'Pricing', hint: 'Transparent 3-tier pricing table', icon: 'pricing' },
-  { type: 'gallery', group: 'Sections', label: 'Gallery', hint: 'Editorial image showcase grid', icon: 'gallery' },
+  { type: 'pricing', group: 'Sections', label: 'Pricing', hint: '3-tier pricing or fee table', icon: 'pricing' },
+  { type: 'gallery', group: 'Sections', label: 'Gallery', hint: 'Image showcase grid', icon: 'gallery' },
   { type: 'contact', group: 'Sections', label: 'Contact Form', hint: 'Database-bindable lead form', icon: 'form' },
   { type: 'footer', group: 'Sections', label: 'Footer', hint: 'Multi-column sitemap & legal', icon: 'footer' },
   // Basic Components
@@ -97,9 +97,9 @@ export function createNode(type, overrides = {}) {
     navbar: {
       name: 'Navbar',
       content: {
-        brand: 'Monograph',
-        links: ['Work', 'Capabilities', 'Pricing', 'Contact'],
-        ctaLabel: 'Start Project',
+        brand: 'Taller Norte',
+        links: ['Projects', 'Capabilities', 'Pricing', 'Contact'],
+        ctaLabel: 'Book a Visit',
         ctaHref: '#contact'
       },
       style: defaultStyle({
@@ -119,15 +119,15 @@ export function createNode(type, overrides = {}) {
     hero: {
       name: 'Hero Section',
       content: {
-        eyebrow: 'ISSUE 04 — EDITORIAL SYSTEMS',
-        title: 'Calm digital architecture for modern publishers.',
-        subtitle: 'Structured typographic grids, responsive components, and clean multi-stack source output built without runtime bloat.',
-        primaryCta: 'View Archive',
+        eyebrow: 'ROMA NORTE, MEXICO CITY',
+        title: 'Residential architecture and custom timber furniture.',
+        subtitle: 'We renovate mid-century homes, build solid oak millwork, and fabricate small-batch dining tables from our workshop in Mexico City.',
+        primaryCta: 'View Projects',
         primaryHref: '#gallery',
-        secondaryCta: 'Specifications',
+        secondaryCta: 'How We Work',
         secondaryHref: '#features',
         imageSrc: 'https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1400&q=85',
-        imageAlt: 'Sunlit concrete architectural interior'
+        imageAlt: 'Sunlit concrete and wood residential living room'
       },
       style: defaultStyle({
         display: 'flex',
@@ -147,23 +147,23 @@ export function createNode(type, overrides = {}) {
       name: 'Feature Grid',
       content: {
         eyebrow: 'CAPABILITIES',
-        title: 'Built for disciplined teams',
-        subtitle: 'Every visual token maps cleanly to standard CSS custom properties and portable framework components.',
+        title: 'Architecture, woodwork, and site supervision',
+        subtitle: 'Every commission runs from measured drawings through fabrication in the same workshop.',
         items: [
           {
             tag: '01',
-            title: 'Semantic Layout Tree',
-            description: 'Sections and primitives compile to readable markup across HTML, React, Vue, Astro, Svelte, and Angular.'
+            title: 'Residential Remodels',
+            description: 'Structural openings, cast terrazzo floors, lime plaster walls, and natural cross-ventilation for city houses.'
           },
           {
             tag: '02',
-            title: 'Schema-First Data Bindings',
-            description: 'Connect tables directly to sections and forms to generate SQL migrations, RLS policies, and REST handlers.'
+            title: 'Built-In Millwork',
+            description: 'Shelving walls, kitchen cabinetry, and solid white oak doors fitted on site to tight tolerances.'
           },
           {
             tag: '03',
-            title: 'Zero Vendor Lock-In',
-            description: 'Export a complete multi-file ZIP archive ready for Vercel, Netlify, Amplify, Railway, Firebase, or bare VPS.'
+            title: 'Workshop Furniture',
+            description: 'Dining tables, benches, and credenzas joined with mortise-and-tenon carpentry and finished with linseed oil.'
           }
         ]
       },
@@ -181,13 +181,13 @@ export function createNode(type, overrides = {}) {
     split: {
       name: 'Split Media',
       content: {
-        eyebrow: 'STUDIO WORKFLOW',
-        title: 'Proportionate typography paired with crisp spatial grids.',
-        body: 'Fine-tune padding, column tracks, type scale, and image framing directly on the canvas. Double-click any copy block to edit inline while watching generated code stay synchronized.',
-        ctaLabel: 'Inspect Tokens',
+        eyebrow: 'THE WORKSHOP',
+        title: 'Local stone, seasoned oak, and direct fabrication.',
+        body: 'Before cutting lumber we build full-scale cardboard mockups and review joinery samples in Roma Norte. Keeping architectural drawings and carpentry under one roof avoids handoff mistakes.',
+        ctaLabel: 'See Fee Structure',
         ctaHref: '#pricing',
         imageSrc: 'https://images.unsplash.com/photo-1499951360447-b19be8fe80f5?auto=format&fit=crop&w=1400&q=85',
-        imageAlt: 'Minimal desk workspace',
+        imageAlt: 'Studio desk with architectural plans and samples',
         imagePosition: 'right'
       },
       style: defaultStyle({
@@ -205,35 +205,35 @@ export function createNode(type, overrides = {}) {
     pricing: {
       name: 'Pricing Table',
       content: {
-        eyebrow: 'LICENSING',
-        title: 'Clear, predictable plans',
-        subtitle: 'Export clean source code at any tier with zero recurring runtime fees.',
+        eyebrow: 'PROJECT FEES',
+        title: 'Clear scopes before drawing starts',
+        subtitle: 'Fixed phases for feasibility studies and furniture, with straightforward monthly site supervision.',
         plans: [
           {
-            name: 'Independent',
-            price: '$0',
-            period: '/mo',
-            description: 'For solo designers and personal web publications.',
-            features: ['Unlimited static exports', 'All 6 frontend compilers', 'Local JSON project files'],
-            ctaLabel: 'Start Free',
+            name: 'Feasibility Study',
+            price: '$1,800',
+            period: '/flat',
+            description: 'Site survey, zoning review, and two spatial layout options.',
+            features: ['As-built laser measurement', 'Floor plans & section studies', 'Preliminary build budget'],
+            ctaLabel: 'Request Study',
             featured: false
           },
           {
-            name: 'Studio',
-            price: '$29',
-            period: '/mo',
-            description: 'For client practices shipping full-stack web applications.',
-            features: ['Visual DB & RLS schema designer', 'Express, Laravel & PHP backends', '8 cloud deployment configs'],
-            ctaLabel: 'Select Studio',
+            name: 'Interior & Millwork',
+            price: '$6,400',
+            period: '/phase',
+            description: 'Full architectural package paired with workshop shop drawings.',
+            features: ['Construction drawings & schedules', 'Material board & joinery mockups', 'Weekly site visits in CDMX'],
+            ctaLabel: 'Start a Project',
             featured: true
           },
           {
-            name: 'Enterprise',
-            price: '$99',
-            period: '/mo',
-            description: 'For design systems teams standardizing multi-brand stacks.',
-            features: ['Custom design token presets', 'Self-hosted CubePath & Docker', 'Dedicated onboarding SLA'],
-            ctaLabel: 'Contact Sales',
+            name: 'Custom Furniture',
+            price: '$3,200',
+            period: '/piece+',
+            description: 'Made-to-order dining tables, benches, and hospitality seating.',
+            features: ['Kiln-dried oak or tzalam timber', '1:1 finish samples delivered', 'In-house delivery & leveling'],
+            ctaLabel: 'Request Quote',
             featured: false
           }
         ]
@@ -252,23 +252,23 @@ export function createNode(type, overrides = {}) {
     gallery: {
       name: 'Gallery Grid',
       content: {
-        eyebrow: 'ARCHIVE',
-        title: 'Selected Editions',
-        subtitle: 'Architectural studies and material objects documented in natural light.',
+        eyebrow: 'BUILT WORK',
+        title: 'Recent Houses & Objects',
+        subtitle: 'Completed residential renovations and workshop furniture from 2024 to 2026.',
         items: [
           {
             imageSrc: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1000&q=80',
-            caption: '01 / Concrete Facade, Zurich',
+            caption: '01 / Casa Puebla, Roma Norte',
             meta: '2026'
           },
           {
             imageSrc: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1000&q=80',
-            caption: '02 / Pavilion Residence, Kyoto',
+            caption: '02 / Casa Orizaba, Courtyard Addition',
             meta: '2026'
           },
           {
             imageSrc: 'https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&fit=crop&w=1000&q=80',
-            caption: '03 / Spiral Atrium, Copenhagen',
+            caption: '03 / Estudio Colima, Stairwell & Library',
             meta: '2025'
           }
         ]
@@ -288,13 +288,13 @@ export function createNode(type, overrides = {}) {
       name: 'Contact Form',
       content: {
         eyebrow: 'INQUIRIES',
-        title: 'Commission a project',
-        subtitle: 'Submit project parameters below. Form fields automatically align with your bound Data & DB table.',
+        title: 'Tell us about your space',
+        subtitle: 'Share the neighborhood, approximate square meters, and schedule. We reply within two business days.',
         submitLabel: 'Send Inquiry',
         fields: [
-          { name: 'full_name', label: 'Full Name', type: 'text', placeholder: 'Clara Morales', required: true },
-          { name: 'email', label: 'Email Address', type: 'email', placeholder: 'clara@studio.mx', required: true },
-          { name: 'message', label: 'Project Scope', type: 'textarea', placeholder: 'Outline deliverables, target stack, and schedule...', required: true }
+          { name: 'full_name', label: 'Full Name', type: 'text', placeholder: 'Sofía Mendoza', required: true },
+          { name: 'email', label: 'Email Address', type: 'email', placeholder: 'sofia@tallernorte.mx', required: true },
+          { name: 'message', label: 'Project Scope', type: 'textarea', placeholder: 'Location, approximate area, and whether you need architecture or custom furniture...', required: true }
         ]
       },
       style: defaultStyle({
@@ -317,14 +317,14 @@ export function createNode(type, overrides = {}) {
     footer: {
       name: 'Footer',
       content: {
-        brand: 'Monograph',
-        tagline: 'Calm web architecture and multi-stack engineering.',
+        brand: 'Taller Norte',
+        tagline: 'Architecture and timber furniture workshop in Roma Norte, Mexico City.',
         columns: [
-          { heading: 'Practice', links: ['Work', 'Archive', 'Capabilities', 'Pricing'] },
-          { heading: 'Technical', links: ['Documentation', 'Schema Reference', 'Deploy Guide'] },
-          { heading: 'Legal', links: ['Privacy Policy', 'Terms of Use', 'Colophon'] }
+          { heading: 'Practice', links: ['Projects', 'Capabilities', 'Pricing', 'Contact'] },
+          { heading: 'Workshop', links: ['Materials', 'Millwork', 'Site Visits'] },
+          { heading: 'Studio', links: ['Overview', 'Schedule', 'Appointments'] }
         ],
-        copyright: '© 2026 Monograph Studio. Built with Refactor.'
+        copyright: '© 2026 Taller Norte, Mexico City.'
       },
       style: defaultStyle({
         display: 'block',
@@ -339,7 +339,7 @@ export function createNode(type, overrides = {}) {
     heading: {
       name: 'Heading',
       content: {
-        text: 'Structured editorial headline',
+        text: 'Section heading',
         level: 'h2'
       },
       style: defaultStyle({
@@ -357,7 +357,7 @@ export function createNode(type, overrides = {}) {
     text: {
       name: 'Text Block',
       content: {
-        text: 'Clear, well-proportioned body copy designed for sustained reading across desktop, tablet, and mobile screens.'
+        text: 'Add a short paragraph here. Double-click directly on the canvas to edit copy or adjust type settings from the right inspector.'
       },
       style: defaultStyle({
         paddingTop: 8,
@@ -373,8 +373,8 @@ export function createNode(type, overrides = {}) {
     button: {
       name: 'Button',
       content: {
-        label: 'Primary Action',
-        href: '#',
+        label: 'Get in Touch',
+        href: '#contact',
         variant: 'solid'
       },
       style: defaultStyle({
@@ -394,8 +394,8 @@ export function createNode(type, overrides = {}) {
       name: 'Image Frame',
       content: {
         src: 'https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=1200&q=80',
-        alt: 'Editorial print publication open on studio desk',
-        caption: 'Figure 01 — Print & digital monograph layout'
+        alt: 'Open notebook and material proofs on a timber workbench',
+        caption: 'Figure 01. Oak joinery notebook and floor plan prints'
       },
       style: defaultStyle({
         paddingTop: 16,
@@ -411,11 +411,11 @@ export function createNode(type, overrides = {}) {
     card: {
       name: 'Card',
       content: {
-        eyebrow: 'SPECIFICATION',
-        title: 'Modular Surface Card',
-        body: 'Self-contained block with subtle hairline border, clear hierarchy, and optional data binding.',
-        ctaLabel: 'Open specification',
-        ctaHref: '#'
+        eyebrow: 'MATERIAL SPEC',
+        title: 'White Oak & Lime Plaster',
+        body: 'Kiln-dried white oak finished with cold-pressed linseed oil paired with hand-troweled mineral lime plaster.',
+        ctaLabel: 'View Capabilities',
+        ctaHref: '#features'
       },
       style: defaultStyle({
         paddingTop: 28,
@@ -431,7 +431,7 @@ export function createNode(type, overrides = {}) {
     badge: {
       name: 'Badge',
       content: {
-        text: 'VERSION 2.4'
+        text: 'CDMX · 2026'
       },
       style: defaultStyle({
         paddingTop: 8,
@@ -475,17 +475,17 @@ export function createNode(type, overrides = {}) {
 }
 
 /**
- * Four zero-slop, production-grade starter templates with realistic schema & bindings.
+ * Four starter templates with realistic database schemas and bindings.
  */
 export const STARTER_TEMPLATES = [
   {
     id: 'editorial-studio',
-    name: 'Editorial Studio',
-    category: 'Publishing & Design',
-    description: 'Architectural monograph & editorial studio with serif headlines, curated gallery, and bound inquiry form.',
+    name: 'Taller Norte Studio',
+    category: 'Architecture & Craft',
+    description: 'Mexico City architecture and furniture studio with built-work gallery, capabilities grid, and inquiry form.',
     tokens: {
-      pageTitle: 'Monograph — Editorial Design Practice',
-      metaDescription: 'Independent publishing architecture, spatial grids, and digital monograph systems.',
+      pageTitle: 'Taller Norte — Architecture & Furniture Studio',
+      metaDescription: 'Residential renovations, custom oak millwork, and small-batch furniture fabricated in Mexico City.',
       canvasBg: '#ffffff',
       textColor: '#141414',
       mutedColor: '#5c5c58',
@@ -499,8 +499,8 @@ export const STARTER_TEMPLATES = [
     },
     schema: [
       {
-        id: 'tbl_articles',
-        name: 'articles',
+        id: 'tbl_works',
+        name: 'projects',
         rls: true,
         timestamps: true,
         columns: [
@@ -530,51 +530,51 @@ export const STARTER_TEMPLATES = [
       return [
         createNode('navbar', {
           content: {
-            brand: 'Monograph',
-            links: ['Index', 'Editions', 'Practice', 'Contact'],
-            ctaLabel: 'Commission',
+            brand: 'Taller Norte',
+            links: ['Projects', 'Capabilities', 'Workshop', 'Contact'],
+            ctaLabel: 'Book a Visit',
             ctaHref: '#contact'
           }
         }),
         createNode('hero', {
           content: {
-            eyebrow: 'ISSUE 04 — PRINT & DIGITAL ARCHITECTURE',
-            title: 'Calm editorial systems crafted for enduring publications.',
-            subtitle: 'We design typographic hierarchies, archival web catalogs, and disciplined digital flagships for museums, publishers, and research studios.',
-            primaryCta: 'Browse Editions',
+            eyebrow: 'ROMA NORTE, MEXICO CITY',
+            title: 'Residential architecture and custom timber furniture.',
+            subtitle: 'We renovate urban houses, fabricate built-in white oak millwork, and build dining tables by hand in our Roma Norte shop.',
+            primaryCta: 'View Projects',
             primaryHref: '#gallery',
-            secondaryCta: 'Our Practice',
+            secondaryCta: 'How We Work',
             secondaryHref: '#features',
             imageSrc: 'https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1400&q=85',
-            imageAlt: 'Daylight architectural gallery space'
+            imageAlt: 'Sunlit concrete and wood residential living room'
           }
         }),
         createNode('features', {
           content: {
-            eyebrow: 'PRACTICE',
-            title: 'Three pillars of editorial engineering',
-            subtitle: 'Measured proportions, semantic code output, and maintainable content models.',
+            eyebrow: 'CAPABILITIES',
+            title: 'From measured drawings to installation',
+            subtitle: 'One small team handles floor plans, joinery mockups, shop carpentry, and weekly site visits.',
             items: [
-              { tag: '01', title: 'Typographic Systems', description: 'Optical scale pairings, balanced line lengths, and crisp multilingual glyph coverage.' },
-              { tag: '02', title: 'Archival Performance', description: 'Zero unnecessary JavaScript payloads so essays and high-resolution plates load immediately.' },
-              { tag: '03', title: 'Structured Schemas', description: 'Portable relational tables for editions, authors, footnotes, and exhibition calendars.' }
+              { tag: '01', title: 'Residential Remodels', description: 'Structural openings, cast terrazzo floors, lime plaster walls, and natural cross-ventilation for urban houses.' },
+              { tag: '02', title: 'Built-In Millwork', description: 'Bookcases, kitchen cabinetry, and solid white oak doors fitted on site to tight tolerances.' },
+              { tag: '03', title: 'Workshop Furniture', description: 'Dining tables, benches, and credenzas joined with mortise-and-tenon carpentry and linseed oil finishes.' }
             ]
           }
         }),
         createNode('gallery', {
           content: {
-            eyebrow: 'RECENT EDITIONS',
-            title: 'Selected Monographs',
-            subtitle: 'Bound dynamically to the articles table in Data & DB.',
+            eyebrow: 'BUILT WORK',
+            title: 'Recent Houses & Pieces',
+            subtitle: 'Selected renovations and workshop furniture bound to the projects table.',
             items: [
-              { imageSrc: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1000&q=80', caption: 'Edition 11 — Concrete & Daylight', meta: '2026' },
-              { imageSrc: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1000&q=80', caption: 'Edition 10 — Timber Pavilions', meta: '2026' },
-              { imageSrc: 'https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=1000&q=80', caption: 'Edition 09 — Print Typologies', meta: '2025' }
+              { imageSrc: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1000&q=80', caption: 'Casa Puebla, Roma Norte', meta: '2026' },
+              { imageSrc: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1000&q=80', caption: 'Casa Orizaba, Courtyard Addition', meta: '2026' },
+              { imageSrc: 'https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=1000&q=80', caption: 'Mesa Sabino, Oak Dining Table', meta: '2025' }
             ]
           },
           binding: defaultBinding({
             enabled: true,
-            table: 'articles',
+            table: 'projects',
             mode: 'list',
             limit: 6,
             orderBy: 'created_at',
@@ -597,10 +597,10 @@ export const STARTER_TEMPLATES = [
     id: 'dev-tool-docs',
     name: 'Developer Tool Docs',
     category: 'Software & CLI',
-    description: 'High-clarity technical tool landing & documentation portal with crisp monospace badges and pricing.',
+    description: 'Command-line tool landing page and docs summary with monospace tags, cache tiers, and release list.',
     tokens: {
-      pageTitle: 'Kestrel CLI — Deterministic Build Runner',
-      metaDescription: 'Fast, verifiable build pipelines and local-first task caching for polyglot repositories.',
+      pageTitle: 'Kestrel CLI — Cached Build Runner',
+      metaDescription: 'Fast, repeatable build pipelines and local-first task caching for multi-language repositories.',
       canvasBg: '#ffffff',
       textColor: '#111111',
       mutedColor: '#52525b',
@@ -644,32 +644,32 @@ export const STARTER_TEMPLATES = [
         createNode('navbar', {
           content: {
             brand: 'kestrel.sh',
-            links: ['Docs', 'Benchmarks', 'Pricing', 'Changelog'],
+            links: ['Docs', 'Overview', 'Pricing', 'Contact'],
             ctaLabel: 'Install v2.4',
             ctaHref: '#contact'
           }
         }),
         createNode('hero', {
           content: {
-            eyebrow: 'RELEASE v2.4.0 — SINGLE STATIC BINARY',
-            title: 'Deterministic builds without configuration drift.',
-            subtitle: 'Kestrel hashes every input file, toolchain version, and environment variable to cache build graphs across CI runners in milliseconds.',
+            eyebrow: 'RELEASE v2.4.0 · SINGLE STATIC BINARY',
+            title: 'Repeatable builds across Go, Rust, and Node.',
+            subtitle: 'Kestrel hashes source inputs, compiler versions, and environment variables so unchanged build targets finish in milliseconds on laptops and CI.',
             primaryCta: 'Read Quickstart',
             primaryHref: '#features',
             secondaryCta: 'Compare Plans',
             secondaryHref: '#pricing',
             imageSrc: 'https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=1400&q=85',
-            imageAlt: 'Minimal precision mechanical keyboard'
+            imageAlt: 'Compact mechanical keyboard on a dark desk'
           }
         }),
         createNode('features', {
           content: {
             eyebrow: 'ARCHITECTURE',
-            title: 'Engineered for monorepo speed',
+            title: 'Fast local and CI task graphs',
             subtitle: 'Drop-in replacement for shell build scripts across Go, Rust, Node, and Python.',
             items: [
-              { tag: 'CACHE', title: 'Content-Addressed Artifacts', description: 'SHA-256 graph hashing eliminates stale local builds and redundant CI compiles.' },
-              { tag: 'ISOLATION', title: 'Hermetic Sandboxes', description: 'Declared file inputs catch undeclared dependencies before code merges to main.' },
+              { tag: 'CACHE', title: 'Content-Addressed Artifacts', description: 'SHA-256 graph hashing skips stale local builds and duplicate CI runs.' },
+              { tag: 'ISOLATION', title: 'Declared File Inputs', description: 'Explicit input lists catch missing dependencies before code merges to main.' },
               { tag: 'OBSERVE', title: 'Chrome Trace Export', description: 'Inspect critical-path task timelines locally with standard DevTools trace JSON.' }
             ]
           },
@@ -685,12 +685,12 @@ export const STARTER_TEMPLATES = [
         createNode('split', {
           content: {
             eyebrow: 'REMOTE CACHE',
-            title: 'Sub-second artifact sync over standard HTTP/2.',
-            body: 'Point Kestrel at any S3-compatible bucket, self-hosted CubePath node, or managed cache endpoint. Zero daemon processes required.',
-            ctaLabel: 'Explore API Reference',
+            title: 'Share build caches over plain HTTP/2.',
+            body: 'Point Kestrel at any S3-compatible bucket, self-hosted CubePath node, or managed cache endpoint. It runs as a single binary with no background daemon.',
+            ctaLabel: 'Explore Cache Tiers',
             ctaHref: '#pricing',
             imageSrc: 'https://images.pexels.com/photos/1181675/pexels-photo-1181675.jpeg?auto=compress&cs=tinysrgb&w=1400',
-            imageAlt: 'Developer workspace monitor and laptop',
+            imageAlt: 'Developer desk with code editor on laptop and external display',
             imagePosition: 'right'
           }
         }),
@@ -728,11 +728,11 @@ export const STARTER_TEMPLATES = [
         createNode('footer', {
           content: {
             brand: 'kestrel.sh',
-            tagline: 'Deterministic build orchestration.',
+            tagline: 'Cached task runner for multi-language repositories.',
             columns: [
               { heading: 'Documentation', links: ['Getting Started', 'Cache Protocol', 'CLI Flags'] },
-              { heading: 'Community', links: ['GitHub', 'RFC Process', 'Security'] },
-              { heading: 'Company', links: ['Status', 'Pricing', 'License'] }
+              { heading: 'Community', links: ['Docs', 'Overview', 'Pricing'] },
+              { heading: 'Company', links: ['Contact', 'Pricing', 'License'] }
             ],
             copyright: '© 2026 Kestrel Systems Inc. MIT License.'
           }
@@ -744,9 +744,9 @@ export const STARTER_TEMPLATES = [
     id: 'product-launch',
     name: 'Product Launch',
     category: 'Hardware & Commerce',
-    description: 'Dieter Rams-inspired industrial product showcase with technical specs, pricing tiers, and preorder form.',
+    description: 'Hardware product page with bench measurements, configuration tiers, and a batch reservation form.',
     tokens: {
-      pageTitle: 'Field-01 — Reference Studio Monitor & Interface',
+      pageTitle: 'Field-01 — Desktop Audio Interface',
       metaDescription: 'Machined aluminum desktop audio interface with discrete Class-A preamps.',
       canvasBg: '#ffffff',
       textColor: '#161615',
@@ -792,33 +792,33 @@ export const STARTER_TEMPLATES = [
         createNode('navbar', {
           content: {
             brand: 'BRAUNWERK AUDIO',
-            links: ['Field-01', 'Acoustics', 'Specifications', 'Reserve'],
+            links: ['Field-01', 'Overview', 'Specifications', 'Pricing'],
             ctaLabel: 'Preorder',
             ctaHref: '#contact'
           }
         }),
         createNode('hero', {
           content: {
-            eyebrow: 'BATCH 02 — NOW SHIPPING Q3 2026',
-            title: 'Reference studio monitoring in CNC-milled aluminum.',
+            eyebrow: 'BATCH 02 · SHIPPING OCTOBER 2026',
+            title: 'Desktop audio interface machined from solid aluminum.',
             subtitle: 'Field-01 pairs dual Class-A microphone preamplifiers with a 32-bit / 384 kHz DAC inside a serviceable unibody enclosure.',
             primaryCta: 'Reserve Batch 02',
             primaryHref: '#pricing',
             secondaryCta: 'Technical Datasheet',
             secondaryHref: '#features',
             imageSrc: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=1400&q=85',
-            imageAlt: 'Industrial matte audio hardware on studio surface'
+            imageAlt: 'Matte audio hardware resting on a neutral studio table'
           }
         }),
         createNode('split', {
           content: {
             eyebrow: 'INDUSTRIAL DESIGN',
             title: 'Tactile rotary encoders built to last twenty years.',
-            body: 'Zero capacitive touch strips, zero proprietary software logins. Every channel gain, pad, and monitor dim switch sits directly under your fingertips with calibrated detents.',
-            ctaLabel: 'View Acoustic Tests',
+            body: 'Physical knobs and toggle switches with no account login or companion app required. Every gain pot, pad, and monitor dim switch sits under your fingertips with calibrated detents.',
+            ctaLabel: 'View Bench Measurements',
             ctaHref: '#features',
             imageSrc: 'https://images.pexels.com/photos/3780681/pexels-photo-3780681.jpeg?auto=compress&cs=tinysrgb&w=1400',
-            imageAlt: 'Close-up matte studio speaker geometry',
+            imageAlt: 'Close-up of matte studio audio hardware geometry',
             imagePosition: 'left'
           }
         }),
@@ -828,16 +828,16 @@ export const STARTER_TEMPLATES = [
             title: 'Measured performance',
             subtitle: 'Bench-tested individually before leaving our Munich assembly line.',
             items: [
-              { tag: '124 dB', title: 'Dynamic Range', description: 'Ultra-low noise floor across balanced TRS outputs and dual headphone amps.' },
-              { tag: 'USB-C', title: 'Class-Compliant Audio', description: 'Works natively on macOS, Linux, Windows, and iPadOS without driver bloat.' },
+              { tag: '124 dB', title: 'Dynamic Range', description: 'Low noise floor across balanced TRS outputs and dual headphone amplifiers.' },
+              { tag: 'USB-C', title: 'Class-Compliant Audio', description: 'Runs natively on macOS, Linux, Windows, and iPadOS without custom kernel drivers.' },
               { tag: 'TORX T8', title: 'Right to Repair', description: 'Modular daughterboards, published schematics, and stocked replacement pots.' }
             ]
           }
         }),
         createNode('pricing', {
           content: {
-            eyebrow: 'EDITIONS',
-            title: 'Select your configuration',
+            eyebrow: 'CONFIGURATIONS',
+            title: 'Select your hardware tier',
             subtitle: 'Bound to the products table in Data & DB.',
             plans: [
               { name: 'Field-01 Core', price: '$490', period: '', description: '2-in / 4-out anodized silver desktop interface.', features: ['2x Class-A preamps', 'Balanced TRS & headphone out', '5-year hardware warranty'], ctaLabel: 'Reserve Core', featured: false },
@@ -863,7 +863,7 @@ export const STARTER_TEMPLATES = [
             fields: [
               { name: 'full_name', label: 'Full Name', type: 'text', placeholder: 'Henrik Lind', required: true },
               { name: 'email', label: 'Email', type: 'email', placeholder: 'henrik@soundlab.de', required: true },
-              { name: 'message', label: 'Edition & Shipping Country', type: 'textarea', placeholder: 'Field-01 Studio — Germany', required: true }
+              { name: 'message', label: 'Configuration & Shipping Country', type: 'textarea', placeholder: 'Field-01 Studio, shipping to Germany', required: true }
             ]
           },
           binding: defaultBinding({
@@ -876,11 +876,11 @@ export const STARTER_TEMPLATES = [
         createNode('footer', {
           content: {
             brand: 'BRAUNWERK AUDIO',
-            tagline: 'Precision acoustic instruments.',
+            tagline: 'Desktop recording hardware built in Munich.',
             columns: [
-              { heading: 'Hardware', links: ['Field-01 Core', 'Field-01 Studio', 'Schematics'] },
-              { heading: 'Support', links: ['Firmware', 'Spare Parts', 'Warranty'] },
-              { heading: 'Factory', links: ['Munich Lab', 'Press Kit', 'Contact'] }
+              { heading: 'Hardware', links: ['Field-01 Core', 'Field-01 Studio', 'Specifications'] },
+              { heading: 'Support', links: ['Overview', 'Warranty', 'Contact'] },
+              { heading: 'Factory', links: ['Munich Lab', 'Pricing', 'Reserve'] }
             ],
             copyright: '© 2026 Braunwerk Audio GmbH.'
           }
@@ -892,10 +892,10 @@ export const STARTER_TEMPLATES = [
     id: 'portfolio-grid',
     name: 'Portfolio Grid',
     category: 'Photography & Direction',
-    description: 'Generous negative space portfolio for architects, photographers, and independent art directors.',
+    description: 'Photo-first portfolio for architects, photographers, and independent studios with a commission form.',
     tokens: {
       pageTitle: 'Sora Lindqvist — Architectural Photography',
-      metaDescription: 'Large-format architectural documentation and spatial monographs across Europe and Japan.',
+      metaDescription: 'Large-format architectural photography across Northern Europe and Japan.',
       canvasBg: '#ffffff',
       textColor: '#121212',
       mutedColor: '#666662',
@@ -939,22 +939,22 @@ export const STARTER_TEMPLATES = [
         createNode('navbar', {
           content: {
             brand: 'Sora Lindqvist',
-            links: ['Selected Works', 'Profile', 'Print Editions', 'Contact'],
+            links: ['Projects', 'Biography', 'Contact'],
             ctaLabel: 'Book Commission',
             ctaHref: '#contact'
           }
         }),
         createNode('hero', {
           content: {
-            eyebrow: 'COPENHAGEN / KYOTO — ARCHIVE 2022–2026',
-            title: 'Light, concrete, and quiet civic interiors.',
-            subtitle: 'Architectural photography and exhibition monographs produced on medium-format digital and 4×5 sheet film.',
-            primaryCta: 'View Index',
+            eyebrow: 'COPENHAGEN & KYOTO · 2022–2026',
+            title: 'Public buildings, libraries, and residential courtyards.',
+            subtitle: 'Architectural photography shot on medium-format digital and 4×5 sheet film for studios and museums.',
+            primaryCta: 'View Assignments',
             primaryHref: '#gallery',
-            secondaryCta: 'Representation',
+            secondaryCta: 'Inquire',
             secondaryHref: '#contact',
             imageSrc: 'https://images.pexels.com/photos/323780/pexels-photo-323780.jpeg?auto=compress&cs=tinysrgb&w=1400',
-            imageAlt: 'Modernist glass and concrete residence'
+            imageAlt: 'Glass and concrete residence photographed in soft daylight'
           },
           style: defaultStyle({
             display: 'flex',
@@ -971,16 +971,16 @@ export const STARTER_TEMPLATES = [
         }),
         createNode('gallery', {
           content: {
-            eyebrow: 'SELECTED COMMISSIONS',
-            title: 'Spatial Archive',
+            eyebrow: 'RECENT ASSIGNMENTS',
+            title: 'Photographed Spaces',
             subtitle: 'Bound to the projects table for live CMS rendering.',
             items: [
-              { imageSrc: 'https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&fit=crop&w=1000&q=80', caption: 'Nordic Maritime Library — Aarhus', meta: '2026' },
-              { imageSrc: 'https://images.pexels.com/photos/1105766/pexels-photo-1105766.jpeg?auto=compress&cs=tinysrgb&w=1000', caption: 'Civic Concrete Pavilion — Basel', meta: '2026' },
-              { imageSrc: 'https://images.pexels.com/photos/1571460/pexels-photo-1571460.jpeg?auto=compress&cs=tinysrgb&w=1000', caption: 'Reading Loft — Stockholm', meta: '2025' },
-              { imageSrc: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1000&q=80', caption: 'Tower Facade Study — Tokyo', meta: '2025' },
-              { imageSrc: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1000&q=80', caption: 'Courtyard House — Naoshima', meta: '2024' },
-              { imageSrc: 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1000&q=80', caption: 'Coastal Horizon Study — Lofoten', meta: '2024' }
+              { imageSrc: 'https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&fit=crop&w=1000&q=80', caption: 'Nordic Maritime Library, Aarhus', meta: '2026' },
+              { imageSrc: 'https://images.pexels.com/photos/1105766/pexels-photo-1105766.jpeg?auto=compress&cs=tinysrgb&w=1000', caption: 'Civic Concrete Pavilion, Basel', meta: '2026' },
+              { imageSrc: 'https://images.pexels.com/photos/1571460/pexels-photo-1571460.jpeg?auto=compress&cs=tinysrgb&w=1000', caption: 'Reading Loft, Stockholm', meta: '2025' },
+              { imageSrc: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1000&q=80', caption: 'Tower Facade Study, Tokyo', meta: '2025' },
+              { imageSrc: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1000&q=80', caption: 'Courtyard House, Naoshima', meta: '2024' },
+              { imageSrc: 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1000&q=80', caption: 'Coastal Horizon Study, Lofoten', meta: '2024' }
             ]
           },
           binding: defaultBinding({
@@ -995,9 +995,9 @@ export const STARTER_TEMPLATES = [
         createNode('split', {
           content: {
             eyebrow: 'BIOGRAPHY',
-            title: 'Documenting spaces before they are inhabited.',
-            body: 'Available worldwide for architectural studios, cultural foundations, and editorial print commissions. Archival pigment prints produced in limited editions of 15.',
-            ctaLabel: 'Request Print Catalog',
+            title: 'Commissioned work on medium-format digital and 4×5 film.',
+            body: 'Available for architectural practices, cultural foundations, and print publishers across Europe and Japan. Archival pigment prints are produced in numbered runs of 15.',
+            ctaLabel: 'Request Print List',
             ctaHref: '#contact',
             imageSrc: 'https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?auto=format&fit=crop&w=1400&q=85',
             imageAlt: 'Analog rangefinder camera on neutral tabletop',
@@ -1026,11 +1026,11 @@ export const STARTER_TEMPLATES = [
         createNode('footer', {
           content: {
             brand: 'Sora Lindqvist',
-            tagline: 'Architectural photography & print editions.',
+            tagline: 'Architectural photography and limited pigment prints.',
             columns: [
-              { heading: 'Archive', links: ['Civic', 'Residential', 'Monographs'] },
-              { heading: 'Info', links: ['Biography', 'Exhibitions', 'Print Care'] },
-              { heading: 'Contact', links: ['Copenhagen', 'Tokyo', 'Instagram'] }
+              { heading: 'Work', links: ['Civic', 'Residential', 'Projects'] },
+              { heading: 'Info', links: ['Biography', 'Print List', 'Overview'] },
+              { heading: 'Contact', links: ['Copenhagen', 'Tokyo', 'Inquiries'] }
             ],
             copyright: '© 2026 Sora Lindqvist Studio.'
           }

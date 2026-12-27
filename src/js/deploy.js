@@ -19,7 +19,7 @@ export const DEPLOY_PROVIDERS = [
   { id: 'vercel', name: 'Vercel', category: 'Edge Hosting', summary: 'Generate vercel.json or deploy static output directly via the Vercel Deployments API.' },
   { id: 'netlify', name: 'Netlify', category: 'Static & Edge', summary: 'Generate netlify.toml + _redirects and export a ready-to-drop deployment ZIP.' },
   { id: 'amplify', name: 'Amazon Amplify', category: 'AWS Hosting & Gen 2', summary: 'Generate amplify.yml build pipeline and Amplify Gen 2 typed data resource schema.' },
-  { id: 'cubepath', name: 'CubePath', category: 'Cloud VPS / Containers', summary: 'Generate production Dockerfile, hardened nginx.conf, and CubePath deploy script.' },
+  { id: 'cubepath', name: 'CubePath', category: 'Cloud VPS / Containers', summary: 'Generate a Dockerfile, nginx.conf, and CubePath deploy script.' },
   { id: 'pocketbase', name: 'PocketBase', category: 'Self-Hosted Backend', summary: 'Live /api/health probe, importable pb_schema.json collections, and PocketBase JS SDK.' },
   { id: 'firebase', name: 'Firebase', category: 'Google Cloud App Stack', summary: 'Generate firebase.json, .firebaserc, schema-derived firestore.rules, and v11 SDK.' },
   { id: 'railway', name: 'Railway', category: 'Full-Stack PaaS', summary: 'Generate railway.toml, nixpacks.toml, and database environment variable templates.' }
@@ -230,7 +230,7 @@ export class DeployStudio {
       case 'vercel':
         return `
           <div class="deploy-form-grid">
-            ${field('Vercel Project Name', 'projectName', 'text', 'monograph-studio')}
+            ${field('Vercel Project Name', 'projectName', 'text', 'taller-norte')}
             ${field('Output Directory', 'outputDir', 'text', 'dist')}
             ${field('Vercel Token (optional live deploy)', 'token', 'password', 'vercel_...')}
             ${field('Team ID (optional)', 'teamId', 'text', 'team_...')}
@@ -246,7 +246,7 @@ export class DeployStudio {
       case 'netlify':
         return `
           <div class="deploy-form-grid">
-            ${field('Site Name', 'siteName', 'text', 'monograph-studio')}
+            ${field('Site Name', 'siteName', 'text', 'taller-norte')}
             ${field('Publish Directory', 'publishDir', 'text', '.')}
             ${field('Build Command', 'buildCommand', 'text', 'npm run build')}
           </div>
@@ -259,7 +259,7 @@ export class DeployStudio {
       case 'amplify':
         return `
           <div class="deploy-form-grid">
-            ${field('Amplify App Name', 'appName', 'text', 'monograph-studio')}
+            ${field('Amplify App Name', 'appName', 'text', 'taller-norte')}
             ${field('Git Branch', 'branch', 'text', 'main')}
             ${field('AWS Region', 'region', 'text', 'us-east-1')}
             <label class="insp-toggle-row" style="align-self:end;padding-bottom:6px">
@@ -276,15 +276,15 @@ export class DeployStudio {
       case 'cubepath':
         return `
           <div class="deploy-form-grid">
-            ${field('Container / Service Name', 'appName', 'text', 'monograph-studio')}
+            ${field('Container / Service Name', 'appName', 'text', 'taller-norte')}
             ${field('CubePath Region', 'region', 'text', 'eu-central-1')}
-            ${field('Custom Domain', 'domain', 'text', 'studio.example.com')}
+            ${field('Custom Domain', 'domain', 'text', 'tallernorte.example.mx')}
             ${field('Exposed Port', 'port', 'number', '8080')}
           </div>
           <div class="deploy-actions-row">
             <button type="button" class="mini-btn accent" data-export-provider-zip>Export CubePath Container ZIP</button>
           </div>
-          <div class="cli-hint">Generates production <code>Dockerfile</code>, hardened <code>deploy/nginx.conf</code>, and <code>deploy/cubepath-deploy.sh</code>.</div>
+          <div class="cli-hint">Generates <code>Dockerfile</code>, <code>deploy/nginx.conf</code>, and <code>deploy/cubepath-deploy.sh</code>.</div>
         `;
 
       case 'pocketbase':
@@ -304,8 +304,8 @@ export class DeployStudio {
       case 'firebase':
         return `
           <div class="deploy-form-grid">
-            ${field('Firebase Project ID', 'projectId', 'text', 'monograph-studio-prod')}
-            ${field('Hosting Site ID', 'site', 'text', 'monograph-studio')}
+            ${field('Firebase Project ID', 'projectId', 'text', 'taller-norte-prod')}
+            ${field('Hosting Site ID', 'site', 'text', 'taller-norte')}
             ${field('Public Directory', 'publicDir', 'text', 'dist')}
             ${field('Region', 'region', 'text', 'us-central1')}
           </div>
@@ -318,7 +318,7 @@ export class DeployStudio {
       case 'railway':
         return `
           <div class="deploy-form-grid">
-            ${field('Railway Service Name', 'serviceName', 'text', 'monograph-web')}
+            ${field('Railway Service Name', 'serviceName', 'text', 'taller-norte-web')}
             ${field('Region', 'region', 'text', 'us-west1')}
             ${field('Start Command', 'startCommand', 'text', 'npm start')}
             ${field('Healthcheck Path', 'healthcheckPath', 'text', '/api/health')}
