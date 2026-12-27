@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/icon.svg" alt="Refactor" width="88" />
+</p>
+
 # Refactor
 
 [English](#english) · [Español](#español)
