@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ayuda y solución de problemas · Refactor</title>
+  <meta name="description" content="Centro de ayuda y solución de problemas de Refactor Studio: inicio rápido local-first, 4 Personas, almacenamiento y contacto oficial." />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" />
+  <link rel="stylesheet" href="./src/css/landing.css" />
+  <script defer src="./src/js/help.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="./index.html">
+        <img src="./assets/icon.svg" alt="" width="28" height="28" />
+        <span>Refactor</span>
+      </a>
+      <nav class="nav" aria-label="Secciones">
+        <a href="./index.html#personas">Personas</a>
+        <a href="./index.html#stacks">Stacks</a>
+        <a href="./index.html#cloud">Cloud &amp; BD</a>
+        <a href="./ayuda.html" aria-current="page">Ayuda</a>
+      </nav>
+      <div class="top-actions">
+        <button id="landing-theme-toggle" class="btn" type="button" aria-pressed="false">Modo claro</button>
+        <a class="btn btn-primary" href="./studio.html">Abrir Studio →</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap help-page">
+    <section class="help-hero">
+      <p class="kicker">Autoservicio · Refactor Studio</p>
+      <h1>Ayuda y solución de problemas</h1>
+      <p class="hero-lead">Arranca Refactor en local, resuelve errores de módulos ES, <code>localStorage</code> o vistas previas y contacta únicamente por los canales oficiales.</p>
+      <div class="help-pills">
+        <a href="#primeros-pasos">Primeros pasos</a>
+        <a href="#problemas">Problemas y soluciones</a>
+        <a href="#autodiagnostico">Autodiagnóstico</a>
+        <a href="#contacto">Contacto oficial</a>
+        <a href="https://github.com/Lott-Campuzano/refactor/blob/main/docs/DOCUMENTACION.md" target="_blank" rel="noopener noreferrer">Manual completo ↗</a>
+      </div>
+    </section>
+
+    <section class="help-section" id="primeros-pasos">
+      <h2>Primeros pasos (Getting Started)</h2>
+      <pre class="help-code"><code>git clone https://github.com/Lott-Campuzano/refactor.git
+cd refactor
+python3 -m http.server 4173
+# Abre http://localhost:4173/studio.html</code></pre>
+    </section>
+
+    <section class="help-section" id="problemas">
+      <h2>Problemas comunes y soluciones</h2>
+      <div class="help-toolbar">
+        <label class="sr-only" for="help-filter">Filtrar problemas de Refactor</label>
+        <input id="help-filter" class="help-search" type="search" placeholder="Filtrar: file://, localStorage, preview, tema, fuentes, export…" autocomplete="off" />
+        <button id="help-clear" class="btn" type="button">Limpiar</button>
+        <p id="help-count" class="help-count" aria-live="polite">6 soluciones disponibles</p>
+      </div>
+      <div class="help-list">
+        <details class="help-item" data-help-item open>
+          <summary><code>studio.html</code> no responde al abrirlo con <code>file://</code></summary>
+          <div class="help-item-body"><p>Los módulos ES requieren un servidor HTTP local. Ejecuta <code>python3 -m http.server 4173</code> y abre <code>http://localhost:4173/studio.html</code>.</p></div>
+        </details>
+        <details class="help-item" data-help-item>
+          <summary>Mi proyecto guardado no aparece</summary>
+          <div class="help-item-body"><p><code>localStorage</code> es específico por navegador y puerto. Abre exactamente el mismo origen (ej. <code>http://localhost:4173</code>) y realiza exportaciones frecuentes.</p></div>
+        </details>
+        <details class="help-item" data-help-item>
+          <summary>Límite de cuota al guardar imágenes en el proyecto</summary>
+          <div class="help-item-body"><p>Evita incrustar imágenes muy pesadas en base64; usa referencias URL ligeras (Unsplash/Pexels) para mantener el tamaño bajo ~5 MB.</p></div>
+        </details>
+        <details class="help-item" data-help-item>
+          <summary>La vista previa <code>Mobile 390</code> muestra contenido viejo</summary>
+          <div class="help-item-body"><p>Cierra el diálogo con <code>Esc</code> y vuelve a abrir Preview para regenerar el HTML dentro del iframe aislado.</p></div>
+        </details>
+        <details class="help-item" data-help-item>
+          <summary>El tema claro/oscuro no persiste entre vistas</summary>
+          <div class="help-item-body"><p>Asegúrate de no bloquear <code>localStorage</code> (modo privado estricto) y alterna desde el botón superior.</p></div>
+        </details>
+        <details class="help-item" data-help-item>
+          <summary>Recursos externos no cargan sin conexión</summary>
+          <div class="help-item-body"><p>El editor visual y los exportadores de código funcionan offline; las librerías de fotos/fuentes externas requieren conexión.</p></div>
+        </details>
+      </div>
+      <p id="help-empty" class="help-empty" hidden>No hay coincidencias con ese filtro. Prueba otro término o abre un Issue en GitHub.</p>
+    </section>
+
+    <section class="help-section" id="autodiagnostico">
+      <h2>Checklist de autodiagnóstico</h2>
+      <ol class="help-checklist">
+        <li>Sirve Refactor vía HTTP local (<code>http://localhost:4173</code>).</li>
+        <li>Revisa errores de módulos ES en DevTools → Console.</li>
+        <li>Exporta tu código antes de limpiar almacenamiento local.</li>
+        <li>Confirma que estás en el mismo puerto y navegador.</li>
+        <li>Prueba en ventana limpia sin extensiones que bloqueen scripts locales.</li>
+      </ol>
+    </section>
+
+    <section class="help-section" id="contacto">
+      <h2>Contacto oficial</h2>
+      <p class="help-muted">Los únicos medios de contacto oficiales de Refactor son GitHub Issues y correo electrónico.</p>
+      <div class="help-contact-grid">
+        <article class="help-contact-card">
+          <h3>Abrir un Issue en GitHub</h3>
+          <p>Para errores reproducibles en el estudio o exportadores. Indica la Persona, el stack y tu navegador.</p>
+          <a class="btn btn-primary" href="https://github.com/Lott-Campuzano/refactor/issues/new" target="_blank" rel="noopener noreferrer">Abrir Issue ↗</a>
+        </article>
+        <article class="help-contact-card">
+          <h3>Escribir por correo</h3>
+          <p>Contacto directo para consultas privadas sobre Refactor.</p>
+          <a class="btn" href="mailto:lott-campuzano@proton.me?subject=%5Brefactor%5D%20Ayuda">lott-campuzano@proton.me</a>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <a href="./index.html">Inicio</a> ·
+      <a href="./studio.html">Studio</a> ·
+      <a href="./ayuda.html" aria-current="page">Ayuda</a> ·
+      <a href="https://github.com/Lott-Campuzano/refactor/issues/new" target="_blank" rel="noopener noreferrer">Abrir Issue ↗</a> ·
+      <a href="mailto:lott-campuzano@proton.me">lott-campuzano@proton.me</a> ·
+      Hecho con &lt;3 por <a href="https://lott-campuzano.vercel.app/" target="_blank" rel="noopener noreferrer">Lott Campuzano</a>
+    </div>
+  </footer>
+</body>
+</html>

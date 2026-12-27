@@ -81,6 +81,14 @@ Then open `http://localhost:8080`.
 ---
 
 <a id="español"></a>
+### Documentation & Help
+
+- **Full manual (Getting Started → Troubleshooting):** [`docs/DOCUMENTACION.md`](docs/DOCUMENTACION.md)
+- **Local Help page:** `ayuda.html` (open via `http://localhost:4173/ayuda.html`)
+- **Contact (only official channels):**
+  - Open a GitHub Issue: <https://github.com/Lott-Campuzano/refactor/issues/new>
+  - Email: <mailto:lott-campuzano@proton.me> (`lott-campuzano@proton.me`)
+
 ## Español
 
 **Refactor** es un constructor visual de sitios web de nivel escritorio y estudio de código multi-stack que se ejecuta directamente en el navegador sin pasos de compilación. Inspirado en la precisión de Figma, Canva y Affinity by Canva, integra edición visual sobre lienzo, modelado de bases de datos relacionales y documentales, generación de código en tiempo real para múltiples frameworks y configuración de despliegue en la nube en una sola aplicación estática.
@@ -122,3 +130,11 @@ python3 -m http.server 8080
 ```
 
 Luego abre `http://localhost:8080`.
+
+### Documentación y Ayuda
+
+- **Manual completo (Getting Started → Problemas y soluciones):** [`docs/DOCUMENTACION.md`](docs/DOCUMENTACION.md)
+- **Página de ayuda local:** `ayuda.html` (`http://localhost:4173/ayuda.html`)
+- **Contacto (únicos medios oficiales):**
+  - Abrir un Issue en GitHub: <https://github.com/Lott-Campuzano/refactor/issues/new>
+  - Correo electrónico: <mailto:lott-campuzano@proton.me> (`lott-campuzano@proton.me`)
