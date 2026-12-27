@@ -1,7 +1,7 @@
 /**
  * Multi-stack real-time code compiler for Refactor.
  * Compiles the canvas node tree, design tokens, custom fonts, Data & DB schema,
- * and deployment target into clean, production-grade multi-file source archives.
+ * and deployment target into clean multi-file source archives.
  *
  * Supported Frontends:  html | astro | react | vue | svelte | angular
  * Supported CSS:        vanilla | tailwind | bootstrap | materialize
@@ -239,7 +239,68 @@ function getClassMap(cssFramework) {
   };
 }
 
-function renderNodeHtml(node, cssFramework, indent = '  ') {
+const SECTION_ANCHOR_BY_TYPE = {
+  hero: 'hero',
+  features: 'features',
+  split: 'overview',
+  pricing: 'pricing',
+  gallery: 'gallery',
+  contact: 'contact',
+  footer: 'footer'
+};
+
+function collectSectionIds(nodes = []) {
+  const ids = new Set(['top']);
+  for (const node of nodes || []) {
+    if (!node || !node.visible) continue;
+    const anchor = SECTION_ANCHOR_BY_TYPE[node.type];
+    if (anchor) ids.add(anchor);
+  }
+  return ids;
+}
+
+function resolveSemanticAnchor(label, availableIds = new Set(['top'])) {
+  const raw = String(label || '').trim().toLowerCase();
+  const pick = (...candidates) => {
+    for (const id of candidates) {
+      if (availableIds.has(id)) return `#${id}`;
+    }
+    return '#top';
+  };
+
+  if (!raw || /^(top|home|index|inicio|field-01)$/.test(raw)) {
+    return '#top';
+  }
+  if (/(project|work|gallery|archive|civic|residential|furniture|edition|photo|catalog)/.test(raw)) {
+    return pick('gallery', 'features', 'overview', 'top');
+  }
+  if (/(capabilit|feature|spec|doc|practice|material|millwork|joinery|cache|cli|getting started|benchmark|acoustic)/.test(raw)) {
+    return pick('features', 'overview', 'gallery', 'top');
+  }
+  if (/(overview|about|studio|workshop|biography|profile|factory|munich|story|site visit)/.test(raw)) {
+    return pick('overview', 'features', 'gallery', 'top');
+  }
+  if (/(pric|plan|fee|tier|core|license|reserve|print list)/.test(raw)) {
+    return pick('pricing', 'contact', 'features', 'top');
+  }
+  if (/(contact|inquir|commission|appointment|schedule|support|warranty|copenhagen|tokyo|changelog)/.test(raw)) {
+    return pick('contact', 'footer', 'top');
+  }
+  if (/(privacy|terms|legal|colophon|footer)/.test(raw)) {
+    return pick('footer', 'contact', 'top');
+  }
+  const slug = slugify(raw);
+  if (availableIds.has(slug)) return `#${slug}`;
+  return pick('features', 'gallery', 'contact', 'top');
+}
+
+function sanitizeHref(href, fallback = '#contact') {
+  const clean = String(href || '').trim();
+  if (!clean || clean === '#') return fallback;
+  return clean;
+}
+
+function renderNodeHtml(node, cssFramework, indent = '  ', availableIds = new Set(['top'])) {
   if (!node.visible) return '';
   const c = node.content || {};
   const cls = getClassMap(cssFramework);
@@ -249,7 +310,7 @@ function renderNodeHtml(node, cssFramework, indent = '  ') {
     ? `${indent}<!-- Data Binding: ${escapeHtml(node.binding.mode.toUpperCase())} table "${escapeHtml(node.binding.table)}" -->\n`
     : '';
   const childrenHtml = (node.children || [])
-    .map((child) => renderNodeHtml(child, cssFramework, indent + '    '))
+    .map((child) => renderNodeHtml(child, cssFramework, indent + '    ', availableIds))
     .filter(Boolean)
     .join('\n');
   const childBlock = childrenHtml ? `\n${indent}  <div class="rf-children">\n${childrenHtml}\n${indent}  </div>` : '';
@@ -268,15 +329,15 @@ function renderNodeHtml(node, cssFramework, indent = '  ') {
   switch (node.type) {
     case 'navbar': {
       const links = (c.links || [])
-        .map((l) => `<a href="#${slugify(l)}">${escapeHtml(l)}</a>`)
+        .map((l) => `<a href="${escapeHtml(resolveSemanticAnchor(l, availableIds))}">${escapeHtml(l)}</a>`)
         .join('\n          ');
       return `${bindComment}${indent}<header class="${cls.navBar}"${styleAttr}>
 ${indent}  <div class="${cls.navInner}">
-${indent}    <a class="${cls.navBrand}" href="#">${escapeHtml(c.brand || 'Brand')}</a>
+${indent}    <a class="${cls.navBrand}" href="#top">${escapeHtml(c.brand || 'Brand')}</a>
 ${indent}    <nav class="${cls.navLinks}" aria-label="Primary navigation">
 ${indent}      ${links}
 ${indent}    </nav>
-${indent}    <a class="${cls.btnPrimary}" href="${escapeHtml(c.ctaHref || '#contact')}">${escapeHtml(c.ctaLabel || 'Get Started')}</a>
+${indent}    <a class="${cls.btnPrimary}" href="${escapeHtml(sanitizeHref(c.ctaHref, '#contact'))}">${escapeHtml(c.ctaLabel || 'Get Started')}</a>
 ${indent}  </div>
 ${indent}</header>`;
     }
@@ -291,7 +352,7 @@ ${indent}    <div class="rf-hero-copy">
 ${c.eyebrow ? `${indent}      <span class="${cls.eyebrow}">${escapeHtml(c.eyebrow)}</span>\n` : ''}${indent}      <h1 class="${cls.h1}">${escapeHtml(c.title || '')}</h1>
 ${indent}      <p class="${cls.lead}">${escapeHtml(c.subtitle || '')}</p>
 ${indent}      <div class="rf-actions">
-${c.primaryCta ? `${indent}        <a class="${cls.btnPrimary}" href="${escapeHtml(c.primaryHref || '#')}">${escapeHtml(c.primaryCta)}</a>\n` : ''}${c.secondaryCta ? `${indent}        <a class="${cls.btnSecondary}" href="${escapeHtml(c.secondaryHref || '#')}">${escapeHtml(c.secondaryCta)}</a>\n` : ''}${indent}      </div>
+${c.primaryCta ? `${indent}        <a class="${cls.btnPrimary}" href="${escapeHtml(sanitizeHref(c.primaryHref, '#gallery'))}">${escapeHtml(c.primaryCta)}</a>\n` : ''}${c.secondaryCta ? `${indent}        <a class="${cls.btnSecondary}" href="${escapeHtml(sanitizeHref(c.secondaryHref, '#features'))}">${escapeHtml(c.secondaryCta)}</a>\n` : ''}${indent}      </div>
 ${indent}    </div>${heroImg}${childBlock}
 ${indent}  </div>
 ${indent}</section>`;
@@ -325,7 +386,7 @@ ${indent}</section>`;
           ${c.eyebrow ? `<span class="${cls.eyebrow}">${escapeHtml(c.eyebrow)}</span>` : ''}
           <h2 class="${cls.h2}">${escapeHtml(c.title || '')}</h2>
           <p class="${cls.lead}">${escapeHtml(c.body || '')}</p>
-          ${c.ctaLabel ? `<a class="${cls.btnPrimary}" href="${escapeHtml(c.ctaHref || '#')}">${escapeHtml(c.ctaLabel)}</a>` : ''}
+          ${c.ctaLabel ? `<a class="${cls.btnPrimary}" href="${escapeHtml(sanitizeHref(c.ctaHref, '#contact'))}">${escapeHtml(c.ctaLabel)}</a>` : ''}
         </div>`
       );
       const mediaCol = wrapCol2(
@@ -334,7 +395,7 @@ ${indent}</section>`;
         </div>`
       );
       const cols = c.imagePosition === 'left' ? `${mediaCol}\n      ${textCol}` : `${textCol}\n      ${mediaCol}`;
-      return `${bindComment}${indent}<section class="${cls.section}"${styleAttr}>
+      return `${bindComment}${indent}<section id="overview" class="${cls.section}"${styleAttr}>
 ${indent}  <div class="${cls.container}">
 ${indent}    <div class="${cls.grid2}">
 ${indent}      ${cols}
@@ -405,7 +466,7 @@ ${indent}</section>`;
         .join('\n          ');
       const tableAttr = node.binding?.enabled && node.binding?.table
         ? ` data-bind-table="${escapeHtml(node.binding.table)}" action="/api/${safeIdent(node.binding.table)}" method="POST"`
-        : ' action="#" method="POST"';
+        : ' action="/api/inquiries" method="POST"';
       return `${bindComment}${indent}<section id="contact" class="${cls.section}"${styleAttr}>
 ${indent}  <div class="${cls.container}">
 ${indent}    <div class="${cls.grid2}">
@@ -428,11 +489,11 @@ ${indent}</section>`;
         .map(
           (col) => `<div class="rf-footer-col">
           <h4>${escapeHtml(col.heading)}</h4>
-          <ul>${(col.links || []).map((l) => `<li><a href="#">${escapeHtml(l)}</a></li>`).join('')}</ul>
+          <ul>${(col.links || []).map((l) => `<li><a href="${escapeHtml(resolveSemanticAnchor(l, availableIds))}">${escapeHtml(l)}</a></li>`).join('')}</ul>
         </div>`
         )
         .join('\n        ');
-      return `${bindComment}${indent}<footer class="${cls.section} rf-footer"${styleAttr}>
+      return `${bindComment}${indent}<footer id="footer" class="${cls.section} rf-footer"${styleAttr}>
 ${indent}  <div class="${cls.footerGrid}">
 ${indent}    <div class="rf-footer-brand">
 ${indent}      <strong>${escapeHtml(c.brand || '')}</strong>
@@ -455,7 +516,7 @@ ${indent}</footer>`;
       return `${bindComment}${indent}<div class="${cls.container}"${styleAttr}><p class="rf-body-text">${escapeHtml(c.text || '')}</p></div>`;
 
     case 'button':
-      return `${bindComment}${indent}<div class="${cls.container}"${styleAttr}><a class="${c.variant === 'outline' ? cls.btnSecondary : cls.btnPrimary}" href="${escapeHtml(c.href || '#')}">${escapeHtml(c.label || 'Action')}</a></div>`;
+      return `${bindComment}${indent}<div class="${cls.container}"${styleAttr}><a class="${c.variant === 'outline' ? cls.btnSecondary : cls.btnPrimary}" href="${escapeHtml(sanitizeHref(c.href, '#contact'))}">${escapeHtml(c.label || 'Action')}</a></div>`;
 
     case 'image':
       return `${bindComment}${indent}<figure class="${cls.container}"${styleAttr}>
@@ -467,7 +528,7 @@ ${c.caption ? `${indent}  <figcaption class="rf-muted">${escapeHtml(c.caption)}<
 ${indent}  <article class="${cls.card}"${styleAttr}>
 ${c.eyebrow ? `${indent}    <span class="${cls.eyebrow}">${escapeHtml(c.eyebrow)}</span>\n` : ''}${indent}    <h3 class="rf-h3">${escapeHtml(c.title || '')}</h3>
 ${indent}    <p class="rf-muted">${escapeHtml(c.body || '')}</p>
-${c.ctaLabel ? `${indent}    <a class="${cls.btnSecondary}" href="${escapeHtml(c.ctaHref || '#')}">${escapeHtml(c.ctaLabel)}</a>\n` : ''}${indent}  </article>
+${c.ctaLabel ? `${indent}    <a class="${cls.btnSecondary}" href="${escapeHtml(sanitizeHref(c.ctaHref, '#features'))}">${escapeHtml(c.ctaLabel)}</a>\n` : ''}${indent}  </article>
 ${indent}</div>`;
 
     case 'badge':
@@ -868,8 +929,9 @@ document.querySelectorAll('form[data-bind-table]').forEach((form) => {
 function generateFrontendFiles(project) {
   const { frontend, css } = project.stack;
   const fontsHref = buildGoogleFontsHref(collectUsedFonts(project));
+  const availableIds = collectSectionIds(project.nodes || []);
   const bodyMarkup = (project.nodes || [])
-    .map((n) => renderNodeHtml(n, css, '    '))
+    .map((n) => renderNodeHtml(n, css, '    ', availableIds))
     .filter(Boolean)
     .join('\n\n');
   const cssContent = generateBaseCss(project, css);
@@ -894,7 +956,7 @@ ${headIncludes}
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
-  <main>
+  <main id="top">
 ${bodyMarkup}
   </main>
   <script type="module" src="./app.js"></script>
@@ -942,7 +1004,7 @@ import Layout from '../layouts/Layout.astro';
 // Active schema tables: ${boundTables.join(', ') || 'none'}
 ---
 <Layout>
-  <main>
+  <main id="top">
 ${bodyMarkup}
   </main>
 </Layout>
@@ -980,7 +1042,7 @@ export default function App() {
   };
 
   return (
-    <main onSubmit={handleFormSubmit}>
+    <main id="top" onSubmit={handleFormSubmit}>
 ${jsxBody}
     </main>
   );
@@ -1022,7 +1084,7 @@ async function handleSubmit(event) {
 </script>
 
 <template>
-  <main @submit="handleSubmit">
+  <main id="top" @submit="handleSubmit">
 ${bodyMarkup}
   </main>
 </template>
@@ -1065,7 +1127,7 @@ ${cssContent}
   }
 </script>
 
-<main on:submit={handleSubmit}>
+<main id="top" on:submit={handleSubmit}>
 ${bodyMarkup}
 </main>
 
@@ -1123,7 +1185,7 @@ export class AppComponent {
       path: 'src/app/app.component.html',
       lang: 'html',
       category: 'Frontend',
-      content: `<main (submit)="onSubmit($event)">\n${bodyMarkup}\n</main>\n`
+      content: `<main id="top" (submit)="onSubmit($event)">\n${bodyMarkup}\n</main>\n`
     });
     files.push({ path: 'src/app/app.component.css', lang: 'css', category: 'Frontend', content: cssContent });
     files.push({
@@ -1984,8 +2046,9 @@ export function compileProject(project) {
  */
 export function renderPreviewHtml(project) {
   const fontsHref = buildGoogleFontsHref(collectUsedFonts(project));
+  const availableIds = collectSectionIds(project.nodes || []);
   const bodyMarkup = (project.nodes || [])
-    .map((n) => renderNodeHtml(n, 'vanilla', '  '))
+    .map((n) => renderNodeHtml(n, 'vanilla', '  ', availableIds))
     .filter(Boolean)
     .join('\n\n');
   const cssContent = generateBaseCss(project, 'vanilla');
@@ -2004,7 +2067,7 @@ export function renderPreviewHtml(project) {
   <style>${cssContent}</style>
 </head>
 <body>
-  <main>
+  <main id="top">
 ${bodyMarkup}
   </main>
   ${fallbackScript}

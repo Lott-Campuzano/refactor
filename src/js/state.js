@@ -21,26 +21,26 @@ export function createDefaultDeployConfig() {
       projectRef: ''
     },
     vercel: {
-      projectName: 'monograph-studio',
+      projectName: 'taller-norte',
       token: '',
       teamId: '',
       outputDir: 'dist'
     },
     netlify: {
-      siteName: 'monograph-studio',
+      siteName: 'taller-norte',
       publishDir: '.',
       buildCommand: 'npm run build'
     },
     amplify: {
-      appName: 'monograph-studio',
+      appName: 'taller-norte',
       branch: 'main',
       region: 'us-east-1',
       gen2: true
     },
     cubepath: {
-      appName: 'monograph-studio',
+      appName: 'taller-norte',
       region: 'eu-central-1',
-      domain: 'studio.example.com',
+      domain: 'tallernorte.example.mx',
       port: 8080,
       cpus: 2,
       memoryMb: 2048
@@ -50,13 +50,13 @@ export function createDefaultDeployConfig() {
       adminEmail: 'admin@example.com'
     },
     firebase: {
-      projectId: 'monograph-studio-prod',
-      site: 'monograph-studio',
+      projectId: 'taller-norte-prod',
+      site: 'taller-norte',
       publicDir: 'dist',
       region: 'us-central1'
     },
     railway: {
-      serviceName: 'monograph-web',
+      serviceName: 'taller-norte-web',
       region: 'us-west1',
       startCommand: 'npm start',
       healthcheckPath: '/api/health'

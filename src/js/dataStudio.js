@@ -367,7 +367,7 @@ export class DataStudio {
                     <ul>
                       ${t.columns
                         .map(
-                          (c) => `<li><span>${c.pk ? '🔑 ' : ''}${escapeHtml(c.name)}</span><code>${escapeHtml(c.type)}${c.references ? ` → ${escapeHtml(c.references)}` : ''}</code></li>`
+                          (c) => `<li><span>${c.pk ? '<em class="pk-badge">PK</em> ' : ''}${escapeHtml(c.name)}</span><code>${escapeHtml(c.type)}${c.references ? ` → ${escapeHtml(c.references)}` : ''}</code></li>`
                         )
                         .join('')}
                     </ul>
