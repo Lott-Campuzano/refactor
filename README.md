@@ -4,6 +4,8 @@
 
 # Refactor
 
+
+> **Structure:** `index.html` is the product overview landing page; `studio.html` is the interactive Refactor Studio workspace.
 [English](#english) · [Español](#español)
 
 Live Demo: **https://lott-campuzano.github.io/refactor/**
