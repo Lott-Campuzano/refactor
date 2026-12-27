@@ -2085,35 +2085,60 @@ ${bodyMarkup}
 export function highlightCode(source, lang = 'js') {
   const esc = escapeHtml(source || '');
   if (lang === 'html') {
-    return esc
-      .replace(/(&lt;!--[\s\S]*?--&gt;)/g, '<span class="tok-comment">$1</span>')
-      .replace(/(&lt;\/?)([a-zA-Z0-9-]+)/g, '$1<span class="tok-tag">$2</span>')
-      .replace(/(\s)([a-zA-Z0-9:-]+)(=)(&quot;[^&]*?&quot;)/g, '$1<span class="tok-attr">$2</span>$3<span class="tok-string">$4</span>');
+    return esc.replace(
+      /(&lt;!--[\s\S]*?--&gt;)|(&lt;\/?)([a-zA-Z0-9-]+)|(\s)([a-zA-Z0-9:-]+)(=)(&quot;[^&]*?&quot;)/g,
+      (m, comment, open, tag, ws, attr, eq, val) => {
+        if (comment) return `<span class="tok-comment">${comment}</span>`;
+        if (tag) return `${open}<span class="tok-tag">${tag}</span>`;
+        if (attr) return `${ws}<span class="tok-attr">${attr}</span>${eq}<span class="tok-string">${val}</span>`;
+        return m;
+      }
+    );
   }
   if (lang === 'css') {
-    return esc
-      .replace(/(\/\*[\s\S]*?\*\/)/g, '<span class="tok-comment">$1</span>')
-      .replace(/([.#@]?[a-zA-Z0-9_-]+)(\s*\{)/g, '<span class="tok-tag">$1</span>$2')
-      .replace(/(--?[a-zA-Z0-9-]+)(\s*:)/g, '<span class="tok-attr">$1</span>$2')
-      .replace(/(#[0-9a-fA-F]{3,8}|\b\d+(?:\.\d+)?(?:px|rem|em|%|vw|vh|s)?\b)/g, '<span class="tok-num">$1</span>');
+    return esc.replace(
+      /(\/\*[\s\S]*?\*\/)|([.#@]?[a-zA-Z0-9_-]+)(\s*\{)|(--?[a-zA-Z0-9-]+)(\s*:)|(#[0-9a-fA-F]{3,8}|\b\d+(?:\.\d+)?(?:px|rem|em|%|vw|vh|s)?\b)/g,
+      (m, comment, sel, brace, prop, colon, num) => {
+        if (comment) return `<span class="tok-comment">${comment}</span>`;
+        if (sel) return `<span class="tok-tag">${sel}</span>${brace}`;
+        if (prop) return `<span class="tok-attr">${prop}</span>${colon}`;
+        if (num) return `<span class="tok-num">${num}</span>`;
+        return m;
+      }
+    );
   }
   if (lang === 'json') {
-    return esc
-      .replace(/(&quot;[^&]*?&quot;)(\s*:)/g, '<span class="tok-attr">$1</span>$2')
-      .replace(/(:\s*)(&quot;[^&]*?&quot;)/g, '$1<span class="tok-string">$2</span>')
-      .replace(/\b(true|false|null)\b/g, '<span class="tok-kw">$1</span>')
-      .replace(/(:\s*)(-?\d+(?:\.\d+)?)/g, '$1<span class="tok-num">$2</span>');
+    return esc.replace(
+      /(&quot;[^&]*?&quot;)(\s*:)|(&quot;[^&]*?&quot;)|\b(true|false|null)\b|(-?\b\d+(?:\.\d+)?\b)/g,
+      (m, key, colon, str, kw, num) => {
+        if (key) return `<span class="tok-attr">${key}</span>${colon}`;
+        if (str) return `<span class="tok-string">${str}</span>`;
+        if (kw) return `<span class="tok-kw">${kw}</span>`;
+        if (num) return `<span class="tok-num">${num}</span>`;
+        return m;
+      }
+    );
   }
   if (lang === 'sql') {
-    return esc
-      .replace(/(--[^\n]*)/g, '<span class="tok-comment">$1</span>')
-      .replace(/(&#39;[^&#]*?&#39;)/g, '<span class="tok-string">$1</span>')
-      .replace(/\b(CREATE|TABLE|IF|NOT|EXISTS|EXTENSION|PRIMARY|KEY|NULL|UNIQUE|DEFAULT|REFERENCES|ON|DELETE|SET|ALTER|ENABLE|ROW|LEVEL|SECURITY|POLICY|FOR|SELECT|INSERT|USING|WITH|CHECK|IN|UUID|BIGSERIAL|TEXT|VARCHAR|INTEGER|NUMERIC|BOOLEAN|TIMESTAMPTZ|JSONB|TIMESTAMP|INT|CHAR|DECIMAL|ENGINE|CHARSET|COLLATE)\b/g, '<span class="tok-kw">$1</span>');
+    return esc.replace(
+      /(--[^\n]*)|(&#39;[^&#]*?&#39;)|\b(CREATE|TABLE|IF|NOT|EXISTS|EXTENSION|PRIMARY|KEY|NULL|UNIQUE|DEFAULT|REFERENCES|ON|DELETE|SET|ALTER|ENABLE|ROW|LEVEL|SECURITY|POLICY|FOR|SELECT|INSERT|USING|WITH|CHECK|IN|UUID|BIGSERIAL|TEXT|VARCHAR|INTEGER|NUMERIC|BOOLEAN|TIMESTAMPTZ|JSONB|TIMESTAMP|INT|CHAR|DECIMAL|ENGINE|CHARSET|COLLATE)\b/g,
+      (m, comment, str, kw) => {
+        if (comment) return `<span class="tok-comment">${comment}</span>`;
+        if (str) return `<span class="tok-string">${str}</span>`;
+        if (kw) return `<span class="tok-kw">${kw}</span>`;
+        return m;
+      }
+    );
   }
-  // JS / TS / PHP / TOML / YAML / Bash
-  return esc
-    .replace(/(\/\/[^\n]*|#[^\n]*)/g, '<span class="tok-comment">$1</span>')
-    .replace(/(&quot;[^&\n]*?&quot;|&#39;[^&\n]*?&#39;|`[^`]*?`)/g, '<span class="tok-string">$1</span>')
-    .replace(/\b(import|export|from|default|const|let|var|function|async|await|return|if|else|try|catch|new|class|interface|type|extends|public|private|namespace|use|strict_types|declare|echo|exit|true|false|null)\b/g, '<span class="tok-kw">$1</span>')
-    .replace(/\b(\d+(?:\.\d+)?)\b/g, '<span class="tok-num">$1</span>');
+  // JS / TS / PHP / TOML / YAML / Bash — single-pass so keywords like "class" never corrupt <span> tags
+  return esc.replace(
+    /(\/\/[^\n]*|#[^\n]*)|(&quot;[^&\n]*?&quot;|&#39;[^&\n]*?&#39;|`[^`]*?`)|\b(import|export|from|default|const|let|var|function|async|await|return|if|else|try|catch|new|class|interface|type|extends|public|private|namespace|use|strict_types|declare|echo|exit|true|false|null)\b|\b(\d+(?:\.\d+)?)\b/g,
+    (m, comment, str, kw, num) => {
+      if (comment) return `<span class="tok-comment">${comment}</span>`;
+      if (str) return `<span class="tok-string">${str}</span>`;
+      if (kw) return `<span class="tok-kw">${kw}</span>`;
+      if (num) return `<span class="tok-num">${num}</span>`;
+      return m;
+    }
+  );
 }
