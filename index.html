@@ -1,164 +1,175 @@
-<!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<!doctype html>
+<html lang="es" data-theme="dark">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Refactor — Visual Website Builder &amp; Multi-Stack Code Studio</title>
-  <meta name="description" content="Local-first visual website builder and multi-stack code compiler supporting HTML, Astro, React, Vue, Svelte, Angular, SQL/NoSQL schemas, and 8 cloud targets." />
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Refactor — Constructor visual web y estudio multi-stack</title>
+  <meta name="description" content="Diseña en un canvas tipo estudio, compila a Astro, React, Vue, Svelte o Angular, modela bases de datos SQL y prepara despliegues en 8 plataformas cloud." />
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" />
-  <link rel="stylesheet" href="./src/css/studio.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" />
+  <link rel="stylesheet" href="./src/css/landing.css" />
+  <script defer src="./src/js/landing.js"></script>
 </head>
 <body>
-  <div class="studio-shell">
-    <!-- Top Affinity / Figma Persona & Command Bar -->
-    <header class="studio-topbar">
-      <div class="topbar-left">
-        <div class="studio-brand" title="Refactor Studio">
-          <img src="./assets/icon.svg" alt="" width="24" height="24" style="display:block;border-radius:5px;flex-shrink:0" />
-          <span class="brand-wordmark">Refactor</span>
-        </div>
-
-        <span class="topbar-sep" aria-hidden="true"></span>
-
-        <input id="project-name-input" class="project-name-input" type="text" value="Taller Norte Studio" aria-label="Project Name" />
-
-        <nav class="persona-switcher" aria-label="Studio Personas">
-          <button type="button" class="persona-btn is-active" data-persona="design" aria-pressed="true">
-            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 13.5L6.5 12.2L13.2 5.5L10.5 2.8L3.8 9.5L2.5 13.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
-            <span>Design</span>
-          </button>
-          <button type="button" class="persona-btn" data-persona="code" aria-pressed="false">
-            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M5.5 4.5L2 8L5.5 11.5M10.5 4.5L14 8L10.5 11.5M9 3L7 13" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            <span>Code</span>
-          </button>
-          <button type="button" class="persona-btn" data-persona="data" aria-pressed="false">
-            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><ellipse cx="8" cy="4" rx="5.5" ry="2.2" stroke="currentColor" stroke-width="1.4"/><path d="M2.5 4V8C2.5 9.2 5 10.2 8 10.2C11 10.2 13.5 9.2 13.5 8V4M2.5 8V12C2.5 13.2 5 14.2 8 14.2C11 14.2 13.5 13.2 13.5 12V8" stroke="currentColor" stroke-width="1.4"/></svg>
-            <span>Data &amp; DB</span>
-          </button>
-          <button type="button" class="persona-btn" data-persona="deploy" aria-pressed="false">
-            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4.2 12.5H12.2C13.6 12.5 14.5 11.5 14.5 10.3C14.5 9.1 13.6 8.2 12.4 8.1C12.1 5.7 10.1 4 7.7 4C5.4 4 3.5 5.6 3.2 7.8C2.1 8.1 1.5 9.1 1.5 10.2C1.5 11.5 2.6 12.5 4.2 12.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
-            <span>Deploy &amp; Cloud</span>
-          </button>
-        </nav>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="./index.html">
+        <img src="./assets/icon.svg" alt="" width="28" height="28" />
+        <span>Refactor</span>
+      </a>
+      <nav class="nav" aria-label="Secciones">
+        <a href="#personas">Personas</a>
+        <a href="#stacks">Stacks</a>
+        <a href="#cloud">Cloud &amp; BD</a>
+        <a href="#recursos">Recursos</a>
+      </nav>
+      <div class="top-actions">
+        <button id="landing-theme-toggle" class="btn" type="button" aria-pressed="false">Modo claro</button>
+        <a class="btn btn-primary" href="./studio.html">Abrir Studio →</a>
       </div>
-
-      <!-- Design Viewport / Zoom / History Controls -->
-      <div id="design-toolbar-controls" class="topbar-center">
-        <div class="tool-group">
-          <button type="button" id="btn-undo" class="tool-btn" title="Undo (Ctrl+Z)">↶</button>
-          <button type="button" id="btn-redo" class="tool-btn" title="Redo (Ctrl+Y)">↷</button>
-        </div>
-
-        <span class="topbar-sep" aria-hidden="true"></span>
-
-        <div class="tool-group" role="group" aria-label="Viewport Presets">
-          <button type="button" class="tool-btn is-active" data-viewport="desktop" title="Desktop (1440px)">1440</button>
-          <button type="button" class="tool-btn" data-viewport="tablet" title="Tablet (768px)">768</button>
-          <button type="button" class="tool-btn" data-viewport="mobile" title="Mobile (390px)">390</button>
-        </div>
-
-        <span class="topbar-sep" aria-hidden="true"></span>
-
-        <div class="tool-group" role="group" aria-label="Canvas Zoom">
-          <button type="button" id="btn-zoom-out" class="tool-btn" title="Zoom Out">−</button>
-          <button type="button" id="btn-zoom-fit" class="tool-btn mono-btn" title="Fit to Viewport"><span id="zoom-display">78%</span></button>
-          <button type="button" id="btn-zoom-in" class="tool-btn" title="Zoom In">+</button>
-        </div>
-
-        <button type="button" id="btn-grid-toggle" class="tool-btn" title="Toggle 12-Column Grid">12-Col</button>
-      </div>
-
-      <!-- Right Studio Utility Controls -->
-      <div class="topbar-right">
-        <button type="button" id="btn-theme-toggle" class="tool-btn" title="Toggle Dark / Light Studio Chrome">Light UI</button>
-        <input id="input-import-json" type="file" accept=".json" hidden />
-        <button type="button" id="btn-import-json" class="tool-btn" title="Import Project JSON">Import</button>
-        <button type="button" id="btn-export-json" class="tool-btn" title="Save Project JSON">JSON</button>
-        <button type="button" id="btn-preview" class="tool-btn" title="Open Live Preview">Preview</button>
-        <button type="button" id="btn-export-zip" class="tool-btn primary-btn" title="Download Complete Multi-File Project ZIP">Export ZIP</button>
-      </div>
-    </header>
-
-    <!-- Main Workspace Region -->
-    <main class="studio-workspace">
-      <!-- PERSONA 1: DESIGN -->
-      <section id="view-design" class="persona-view design-view">
-        <nav class="left-rail" role="tablist" aria-label="Studio Tools">
-          <button type="button" role="tab" class="rail-btn is-active" data-left-tab="layers" aria-selected="true" title="Layers">
-            <svg width="17" height="17" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M9 2.5L2 6.2L9 9.8L16 6.2L9 2.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M2 9.5L9 13.1L16 9.5M2 12.6L9 16.2L16 12.6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            <span>Layers</span>
-          </button>
-          <button type="button" role="tab" class="rail-btn" data-left-tab="elements" aria-selected="false" title="Elements & Templates">
-            <svg width="17" height="17" viewBox="0 0 18 18" fill="none" aria-hidden="true"><rect x="2.5" y="2.5" width="5.5" height="5.5" rx="1" stroke="currentColor" stroke-width="1.4"/><rect x="10" y="2.5" width="5.5" height="5.5" rx="1" stroke="currentColor" stroke-width="1.4"/><rect x="2.5" y="10" width="5.5" height="5.5" rx="1" stroke="currentColor" stroke-width="1.4"/><path d="M12.75 10V15.5M10 12.75H15.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
-            <span>Elements</span>
-          </button>
-          <button type="button" role="tab" class="rail-btn" data-left-tab="media" aria-selected="false" title="Unsplash, Pexels & Magnific">
-            <svg width="17" height="17" viewBox="0 0 18 18" fill="none" aria-hidden="true"><rect x="2.2" y="3" width="13.6" height="12" rx="1.5" stroke="currentColor" stroke-width="1.4"/><circle cx="6.2" cy="7" r="1.2" fill="currentColor"/><path d="M2.5 13L6.8 9.2L10 12L12.4 10L15.5 13" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            <span>Media</span>
-          </button>
-          <button type="button" role="tab" class="rail-btn" data-left-tab="fonts" aria-selected="false" title="Google Fonts, Fontesk & 1001 Fonts">
-            <svg width="17" height="17" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M3.5 14.5L7.5 3.5H9.2L13.2 14.5M5 10.8H11.7M14.5 14.5V8.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            <span>Fonts</span>
-          </button>
-        </nav>
-
-        <aside id="left-panel-body" class="left-drawer" aria-label="Tool Drawer"></aside>
-
-        <div id="canvas-mount" class="canvas-shell"></div>
-
-        <aside id="inspector-mount" class="right-inspector" aria-label="Properties Inspector"></aside>
-      </section>
-
-      <!-- PERSONA 2: CODE -->
-      <section id="view-code" class="persona-view code-view" hidden>
-        <div id="code-mount" class="code-shell"></div>
-      </section>
-
-      <!-- PERSONA 3: DATA & DB -->
-      <section id="view-data" class="persona-view data-view" hidden>
-        <div id="data-mount" class="data-shell"></div>
-      </section>
-
-      <!-- PERSONA 4: DEPLOY & CLOUD -->
-      <section id="view-deploy" class="persona-view deploy-view" hidden>
-        <div id="deploy-mount" class="deploy-shell"></div>
-      </section>
-    </main>
-
-    <!-- Matte Studio Status Bar -->
-    <footer class="studio-statusbar">
-      <span class="statusbar-meta">Refactor Studio · Local-First Visual Compiler</span>
-      <span class="statusbar-signature">
-        Hecho con &lt;3 por <a href="https://lott-campuzano.vercel.app/" target="_blank" rel="noopener noreferrer">Lott Campuzano</a>
-      </span>
-    </footer>
-  </div>
-
-  <!-- Live Preview Native <dialog> -->
-  <dialog id="preview-dialog" class="preview-dialog" aria-label="Live Page Preview">
-    <div class="preview-dialog-bar">
-      <div class="preview-dialog-left">
-        <strong>Live Preview</strong>
-        <span id="preview-dims" class="preview-dims">1440px · desktop</span>
-      </div>
-      <div class="tool-group">
-        <button type="button" class="tool-btn is-active" data-preview-vp="desktop">Desktop 1440</button>
-        <button type="button" class="tool-btn" data-preview-vp="tablet">Tablet 768</button>
-        <button type="button" class="tool-btn" data-preview-vp="mobile">Mobile 390</button>
-      </div>
-      <button type="button" class="tool-btn" data-close-preview>Close (Esc)</button>
     </div>
-    <div class="preview-stage">
-      <iframe id="preview-iframe" class="preview-iframe" title="Rendered Website Preview" sandbox="allow-scripts allow-forms"></iframe>
+  </header>
+
+  <main>
+    <section class="hero" id="personas">
+      <div class="wrap">
+        <div class="hero-head">
+          <p class="kicker">Visual Website Builder · Local-First</p>
+          <h1>Diseña, compila y despliega desde un solo estudio.</h1>
+          <p class="hero-lead">
+            Refactor reúne cuatro modos de trabajo — <strong>Design</strong>, <strong>Code</strong>, <strong>Data &amp; DB</strong> y <strong>Deploy &amp; Cloud</strong> — para pasar de un boceto visual a código real en múltiples frameworks y bases de datos.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary btn-lg" href="./studio.html">Abrir Refactor Studio →</a>
+            <a class="btn btn-lg" href="#stacks">Ver stacks compatibles</a>
+          </div>
+        </div>
+
+        <div class="showcase" role="region" aria-label="Vista interactiva de las 4 Personas de Refactor">
+          <div class="showcase-bar">
+            <div class="persona-tabs" role="tablist" aria-label="Modos de trabajo">
+              <button type="button" class="persona-tab is-active" data-persona="design" role="tab" aria-selected="true"><span class="p-dot dot-design"></span>Design</button>
+              <button type="button" class="persona-tab" data-persona="code" role="tab" aria-selected="false"><span class="p-dot dot-code"></span>Code</button>
+              <button type="button" class="persona-tab" data-persona="data" role="tab" aria-selected="false"><span class="p-dot dot-data"></span>Data &amp; DB</button>
+              <button type="button" class="persona-tab" data-persona="deploy" role="tab" aria-selected="false"><span class="p-dot dot-deploy"></span>Deploy &amp; Cloud</button>
+            </div>
+            <span class="showcase-meta" id="sc-meta">persona: design · 1440 / 768 / 390</span>
+          </div>
+
+          <div class="showcase-stage">
+            <aside class="sc-panel sc-panel-left">
+              <p class="sc-label" id="sc-left-title">Capas &amp; bloques</p>
+              <ul class="sc-list" id="sc-left-list"></ul>
+            </aside>
+            <div class="sc-canvas">
+              <h2 class="sc-canvas-title" id="sc-title">Canvas visual estilo estudio de diseño</h2>
+              <p id="sc-desc" style="margin:0;max-width:56ch"></p>
+              <pre><code id="sc-code"></code></pre>
+            </div>
+            <aside class="sc-panel sc-panel-right">
+              <p class="sc-label" id="sc-right-title">Inspector</p>
+              <div class="sc-kv" id="sc-kv"></div>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="stacks">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="sec-tag">Compatibilidad</p>
+          <h2>Un lienzo, todo tu stack.</h2>
+          <p>Exporta proyectos limpios para el ecosistema frontend, estilos, backend y motor SQL que prefieras.</p>
+        </div>
+        <div class="grid-2">
+          <article class="matrix-card">
+            <h3>Frontend &amp; estilos</h3>
+            <div class="chips">
+              <span class="chip">Astro</span>
+              <span class="chip">Angular</span>
+              <span class="chip">React</span>
+              <span class="chip">Vue</span>
+              <span class="chip">Svelte</span>
+              <span class="chip">Tailwind CSS</span>
+              <span class="chip">Bootstrap</span>
+              <span class="chip">Materialize</span>
+              <span class="chip">HTML</span>
+              <span class="chip">CSS</span>
+            </div>
+          </article>
+          <article class="matrix-card">
+            <h3>Backend &amp; bases de datos</h3>
+            <div class="chips">
+              <span class="chip">Express</span>
+              <span class="chip">Laravel</span>
+              <span class="chip">PHP</span>
+              <span class="chip">PostgreSQL</span>
+              <span class="chip">MySQL</span>
+              <span class="chip">MariaDB</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="cloud">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="sec-tag">Infraestructura</p>
+          <h2>8 destinos cloud y base de datos.</h2>
+          <p>Genera la estructura de despliegue y variables recomendadas para publicar sin ataduras.</p>
+        </div>
+        <div class="grid-4">
+          <article class="target-card"><span class="target-type">BD / Auth</span><strong>Supabase</strong><p>PostgreSQL gestionado, Auth, Storage y Edge Functions.</p></article>
+          <article class="target-card"><span class="target-type">Hosting</span><strong>Vercel</strong><p>Frontend rápido y funciones serverless por ruta.</p></article>
+          <article class="target-card"><span class="target-type">Hosting</span><strong>Netlify</strong><p>Despliegues estáticos y pipelines desde Git.</p></article>
+          <article class="target-card"><span class="target-type">Cloud</span><strong>AWS Amplify</strong><p>Hosting y entornos de integración en AWS.</p></article>
+          <article class="target-card"><span class="target-type">Servidor</span><strong>CubePath</strong><p>Infraestructura dedicada para apps y APIs.</p></article>
+          <article class="target-card"><span class="target-type">Backend</span><strong>PocketBase</strong><p>Base SQLite, auth y tiempo real en un binario.</p></article>
+          <article class="target-card"><span class="target-type">BaaS</span><strong>Firebase</strong><p>Hosting, autenticación y datos en tiempo real.</p></article>
+          <article class="target-card"><span class="target-type">PaaS</span><strong>Railway</strong><p>Despliegue directo de servicios, APIs y bases SQL.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="recursos">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="sec-tag">Biblioteca creativa</p>
+          <h2>6 fuentes integradas de recursos.</h2>
+          <p>Tipografía y fotografía listas para buscar y aplicar directamente dentro de Refactor Studio.</p>
+        </div>
+        <div class="grid-3">
+          <article class="matrix-card"><h3>Unsplash</h3><p style="margin:0;font-size:0.88rem">Fotografía editorial de alta resolución para portadas y tarjetas.</p></article>
+          <article class="matrix-card"><h3>Pexels</h3><p style="margin:0;font-size:0.88rem">Banco visual libre para proyectos web y prototipos.</p></article>
+          <article class="matrix-card"><h3>Magnific</h3><p style="margin:0;font-size:0.88rem">Recursos visuales y escalado creativo para piezas destacadas.</p></article>
+          <article class="matrix-card"><h3>Fontesk</h3><p style="margin:0;font-size:0.88rem">Tipografías display y experimentales con licencia clara.</p></article>
+          <article class="matrix-card"><h3>1001 Fonts</h3><p style="margin:0;font-size:0.88rem">Catálogo amplio de fuentes tipográficas para web y branding.</p></article>
+          <article class="matrix-card"><h3>Google Fonts</h3><p style="margin:0;font-size:0.88rem">Familias optimizadas para rendimiento y lectura en pantalla.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="border-bottom:0">
+      <div class="wrap">
+        <div class="cta-band">
+          <div>
+            <h2>¿Listo para abrir el lienzo?</h2>
+            <p>Todo funciona directamente en tu navegador, sin cuentas ni bloqueo de proveedor.</p>
+          </div>
+          <a class="btn btn-primary btn-lg" href="./studio.html">Abrir Refactor Studio →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      Hecho con &lt;3 por <a href="https://lott-campuzano.vercel.app/" target="_blank" rel="noopener noreferrer">Lott Campuzano</a>
     </div>
-  </dialog>
-
-  <!-- Subtle Studio Toast -->
-  <div id="studio-toast" class="studio-toast" role="status" aria-live="polite"></div>
-
-  <script type="module" src="./src/js/app.js"></script>
+  </footer>
 </body>
 </html>
